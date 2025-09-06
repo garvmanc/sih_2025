@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warps - AI-Driven Public Health Chatbot</title>
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --dark-bg: #121212;
+            --dark-surface: #1e1e1e;
+            --dark-card: #252525;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-color: var(--dark-bg);
+            font-weight: 300;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: var(--dark-surface);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-icon {
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.8rem;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 5rem;
+            background: linear-gradient(to bottom, var(--dark-surface), var(--dark-bg));
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: black;
+            padding: 0.9rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--primary-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Features */
+        .features {
+            padding: 5rem 0;
+            background-color: var(--dark-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 1.9rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+        
+        .feature-card {
+            background-color: var(--dark-card);
+            border-radius: 6px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: transform 0.3s, border 0.3s;
+            border: 1px solid var(--border);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .feature-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+            background-color: var(--dark-surface);
+        }
+        
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            margin-top: 2.5rem;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: black;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.6rem;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .step p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Technology */
+        .technology {
+            padding: 5rem 0;
+            background-color: var(--dark-bg);
+        }
+        
+        .tech-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+        
+        .tech-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .tech-content h3 {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .tech-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.8rem;
+            line-height: 1.6;
+        }
+        
+        .tech-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .tech-image img {
+            max-width: 100%;
+            border-radius: 6px;
+            filter: grayscale(30%) contrast(90%);
+        }
+        
+        .tech-list {
+            list-style: none;
+            margin-top: 1.8rem;
+        }
+        
+        .tech-list li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .tech-list li:before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Languages */
+        .languages {
+            padding: 4rem 0;
+            background-color: var(--dark-surface);
+            text-align: center;
+        }
+        
+        .language-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 1.8rem;
+        }
+        
+        .language-badge {
+            background-color: var(--dark-card);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-card);
+            padding: 4rem 0 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 220px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .footer-column p, .footer-column ul {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 7rem 0 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .tech-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-icon"></span>
+                    Warps
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#technology">Technology</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>AI Health Assistance via WhatsApp</h1>
+            <p>Get accurate information about disease prevention, symptoms, and vaccination schedules directly through WhatsApp.</p>
+            <a href="https://wa.me/1234567890?text=Hello" class="cta-button">Start Chatting</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How Warps Helps</h2>
+                <p>Essential health information and support through AI</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Symptom Checking</h3>
+                    <p>Describe symptoms for information about possible conditions.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Vaccination Schedules</h3>
+                    <p>Get personalized vaccination reminders and information.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Disease Prevention</h3>
+                    <p>Learn how to prevent common diseases with practical advice.</p>
+                </div>
+                <!-- <div class="feature-card">
+                    <div class="feature-icon"></div>
+                    <h3>Outbreak Alerts</h3>
+                    <p>Receive real-time alerts about disease outbreaks in your area.</p>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How to Use this AI</h2>
+                <p>Getting health information has never been easier</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Save our number</h3>
+                    <p>Save Warps WhatsApp number to your contacts</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Send a message</h3>
+                    <p>Open WhatsApp and send "Hello" to start</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Ask your question</h3>
+                    <p>Type your health-related question</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Get accurate info</h3>
+                    <p>Receive reliable information from verified sources</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology -->
+    <section class="technology" id="technology">
+        <div class="container">
+            <div class="section-title">
+                <h2>Advanced Technology</h2>
+                <p>Powered by AI and integrated with official health resources</p>
+            </div>
+            <div class="tech-container">
+                <div class="tech-content">
+                    <h3>Smart Health Assistance</h3>
+                    <p>Our chatbot uses natural language processing to understand health queries and provide accurate responses based on verified medical information.</p>
+                    <ul class="tech-list">
+                        <li>OpenAI API integration for intelligent responses</li>
+                        <li>Custom LLM model for specialized health queries</li>
+                        <li>Integration with government health databases</li>
+                        <li>Real-time outbreak monitoring and alerts</li>
+                        <li>Secure and private conversations</li>
+                        <li>Cloud-based scalable infrastructure</li>
+                    </ul>
+                </div>
+                <div class="tech-image">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'><rect width='400' height='300' fill='%23252525'/><circle cx='150' cy='120' r='50' fill='%23128C7E'/><circle cx='250' cy='120' r='30' fill='%2325D366'/><path d='M100 200 L300 200 L200 250 L100 200' fill='%232A7DE0'/></svg>" alt="Technology Illustration">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="languages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Available in Multiple Languages</h2>
+                <p>Breaking language barriers in healthcare information</p>
+            </div>
+            <div class="language-badges">
+                <div class="language-badge">English</div>
+                <div class="language-badge">Hindi</div>
+                <div class="language-badge">Bengali</div>
+                <div class="language-badge">Telugu</div>
+                <div class="language-badge">Marathi</div>
+                <div class="language-badge">Tamil</div>
+                <div class="language-badge">Gujarati</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Warps</h3>
+                    <p>AI-driven health assistance making healthcare information accessible to all.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#technology">Technology</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li>Email: team@warps.com</li>
+                        <li>Phone: +91 9876543210</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Warps</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple redirect confirmation
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            if(!confirm('You will be redirected to WhatsApp to start chatting with Warps. Continue?')) {
+                e.preventDefault();
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
